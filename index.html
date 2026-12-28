@@ -26,6 +26,9 @@ html{background:var(--night)}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--cream);font:1rem/1.45 Lora,Georgia,serif;overflow-x:clip}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+#stars i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);background:var(--f);opacity:.55;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:blink var(--d) ease-in-out var(--w) infinite}
+@keyframes blink{0%,100%{opacity:.08;transform:scale(.45)}45%,55%{opacity:var(--o);transform:none}}
 button,.btn{font:600 1rem/1.2 Lora,Georgia,serif;min-height:44px;padding:.6em 1.2em;border:0;cursor:pointer;color:var(--ink);background:var(--gold);border-radius:22px 18px 24px 17px/19px 24px 18px 22px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .quiet{background:#46290cd9;color:var(--cream);box-shadow:inset 0 0 0 1.5px #ffe9c88c}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -37,6 +40,7 @@ button,.btn{font:600 1rem/1.2 Lora,Georgia,serif;min-height:44px;padding:.6em 1.
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="stars" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <style>
 header{display:flex;justify-content:space-between;align-items:center;padding:4px 14px}
@@ -62,6 +66,12 @@ h1{font-weight:700;font-size:clamp(1.3rem,6.2vw,2.1rem);line-height:1.1;margin:0
 #grid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #grid span.tip{animation:tip 1.1s ease-in-out 3}
 @keyframes tip{50%{color:var(--gold);transform:scale(1.5)}}
+#grid.drop span{animation:drop .55s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*38ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-.7em)}}
+#grid .pen{stroke-dasharray:1;animation:pen .65s ease-in-out backwards}
+@keyframes pen{from{stroke-dashoffset:1}}
+#slots li.new{animation:pop .5s .35s cubic-bezier(.2,.8,.3,1.2) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
 #grid span.cur{outline:2px dashed var(--gold);outline-offset:-3px;border-radius:8px}
 #slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,30rem)}
 #slots li{min-height:58px;padding:6px 4px;display:grid;align-content:center;color:var(--ink);line-height:1.2;font-size:clamp(.95rem,4vw,1.15rem);border-radius:14px 10px 15px 9px/10px 15px 9px 14px;background:#46290ccc;box-shadow:inset 0 0 0 1.5px #ffe9c866}
@@ -79,6 +89,22 @@ h1{font-weight:700;font-size:clamp(1.3rem,6.2vw,2.1rem);line-height:1.1;margin:0
 @media(max-width:360px),(max-height:640px) and (orientation:portrait){#play{gap:4px}h1{font-size:1.08rem;white-space:nowrap}#msg{margin:0}}
 @media(min-width:700px) and (orientation:landscape) and (max-height:500px){#play{grid-template-rows:auto auto auto;align-content:start}#grid{background:#46290ce6}}
 @media(min-width:700px) and (orientation:portrait){#slots{width:min(100%,38rem)}#slots li{font-size:1.4rem;min-height:84px}#slots .ua{font-size:1.1rem}h1{font-size:2.7rem}#msg{font-size:1.25rem}}
+/* Der Knopf lebt: Herzschlag, Lichtstreif, Lichtwellen, und er spricht */
+#show{position:relative;padding:0;background:none;border-radius:32px 26px 34px 25px/28px 34px 26px 32px;animation:heart 2.8s ease-in-out .5s infinite}
+#show:active{scale:.96}
+.face{position:relative;z-index:1;overflow:hidden;display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:center;gap:3px 12px;min-width:18.5rem;padding:12px 20px 13px;color:var(--cream);background:#7a2b45;box-shadow:inset 0 0 0 2px #ffc65c;border-radius:inherit}
+.face::before{content:"";position:absolute;inset:-20% auto -20% 0;width:34%;background:linear-gradient(100deg,#ffe9c800,#ffe9c83d,#ffe9c800);animation:sweep 4.2s ease-in-out 1s infinite backwards}
+.face b{font-size:1.4em;font-weight:700;color:#ffdc8f}
+.tw{width:20px;height:20px;background:#ffc65c;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:wink 1.9s ease-in-out infinite}.t2{animation-delay:-.95s}
+#lure{grid-column:1/-1;font-weight:500;line-height:1.35;white-space:nowrap}
+#lure .ua{font-size:max(.92rem,.92em)}
+#lure .w{display:inline-block;white-space:pre;animation:word .45s ease-out calc(var(--k)*90ms) backwards}
+.ring{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px #7a2b45;opacity:0;animation:ring 2.8s ease-out .5s infinite}.r2{animation-delay:.95s}
+@keyframes heart{0%,42%,100%{transform:none}9%{transform:scale(1.045)}18%{transform:scale(1.005)}27%{transform:scale(1.03)}}
+@keyframes ring{0%{opacity:.6;transform:none}45%,100%{opacity:0;transform:scale(1.1,1.34)}}
+@keyframes sweep{0%{transform:translateX(-130%)}45%,100%{transform:translateX(420%)}}
+@keyframes wink{0%,100%{transform:scale(.5) rotate(0);opacity:.6}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@keyframes word{from{opacity:0;transform:translateY(.4em)}}
 </style>
 <main id="play">
   <div class="top">
@@ -87,12 +113,14 @@ h1{font-weight:700;font-size:clamp(1.3rem,6.2vw,2.1rem);line-height:1.1;margin:0
   </div>
   <div id="grid" tabindex="0" role="application" aria-label="Buchstabenfeld. Pfeiltasten bewegen, Leertaste markiert den ersten und den letzten Buchstaben."></div>
   <ol id="slots" aria-label="Deine drei Wörter"></ol>
-  <div class="act"><button id="tip" class="quiet">Gib mir einen Tipp</button><button id="show" class="gold" hidden>Mein 2027 ansehen</button></div>
+  <div class="act"><button id="tip" class="quiet">Gib mir einen Tipp</button><button id="show" aria-label="Mein Jahr 2027 entdecken" hidden><i class="ring"></i><i class="ring r2"></i><span class="face" aria-hidden="true"><i class="tw"></i><b>Mein Jahr 2027</b><i class="tw t2"></i><span id="lure"></span></span></button></div>
 </main>
 
 <style>
 #res{flex:1;display:grid;justify-items:center;align-content:start;gap:16px;padding:0 14px 24px}
 #card{display:block;width:min(100%,calc((100dvh - 130px)*.8),34rem);aspect-ratio:4/5;border-radius:10px;box-shadow:0 8px 30px #2a180699}
+#card.in{animation:rise .8s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.96)}}
 .side{width:min(100%,34rem);display:grid;gap:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .row>*{flex:1 1 auto}
@@ -237,8 +265,18 @@ function paintSky(){const w=innerWidth,h=innerHeight,k=w+'x'+h;if(!w||!h||k===sk
   const land=w>=700&&w>h,base=h-44,gb=S?.gb||h*.7,H=land&&h<500?90:Math.max(70,Math.min(h*.24,250,(base-gb)/(land?.8:.62)));
   skyWash(x,w,h,land&&h<500?.72:Math.max(.1,Math.min(.84,gb/h+.01)));town(x,w,base,H,land?8:21);paper(x,w,h)}
 
+/* ---------- Blinkende Sterne: frei am Himmel, im Raster nur klein in den Lücken zwischen den Buchstaben ---------- */
+const STAR=['#ffdc7a','#ffe9c8','#ffc65c'];let starKey='';
+function stars(){const w=innerWidth,h=innerHeight,k=[w,h,S.gb|0,document.body.className].join();if(k===starKey)return;starKey=k;
+  const R=rng(31),g=$('grid').getBoundingClientRect(),c=S.c,no=['.logo','#uaBtn','h1','#msg','#slots','.act'].map(q=>document.querySelector(q).getBoundingClientRect()),n=Math.max(16,Math.min(46,w*h/17000|0)),o=[];
+  for(let t=0;t<900&&o.length<n;t++){let x=R()*w,y=6+R()*(S.gb-6),z=11+R()*11,a=.95;
+    if(x>g.left-4&&x<g.right+4&&y>g.top-4&&y<g.bottom+4){if(o.filter(p=>p.in).length>=7)continue;x=g.left+Math.round((x-g.left)/c)*c;y=g.top+Math.round((y-g.top)/c)*c;z=Math.max(8,c*.24);a=.7;if(x<4||x>w-4)continue}
+    if(no.some(b=>x>b.left-z*.6&&x<b.right+z*.6&&y>b.top-z*.6&&y<b.bottom+z*.6)||o.some(p=>Math.hypot(p.x-x,p.y-y)<Math.min(w,h)*.085))continue;
+    o.push({x,y,z,a,in:a<.9})}
+  $('stars').innerHTML=o.map((p,i)=>`<i style="left:${p.x.toFixed()}px;top:${p.y.toFixed()}px;--z:${p.z.toFixed(1)}px;--o:${p.a};--f:${STAR[i%3]};--d:${(2.6+R()*2.8).toFixed(2)}s;--w:-${(R()*5).toFixed(2)}s"></i>`).join('')}
+
 /* ---------- Raster ---------- */
-let S;
+let S,dropT;
 function build(){for(;;){const big=mix(W.filter(o=>!o.fun)).slice(0,6),fun=mix(W.filter(o=>o.fun)).slice(0,2),L=[...big,...fun].sort((a,b)=>b.G.length-a.G.length);
     if(L.reduce((s,o)=>s+o.G.length,0)>54)continue;
     const g=Array(N*N).fill(''),pos=[];let ok=1;
@@ -253,32 +291,39 @@ function build(){for(;;){const big=mix(W.filter(o=>!o.fun)).slice(0,6),fun=mix(W
       if(W.some(o=>all.split(o.G).length-1!==(L.includes(o)?1:0)))continue;
       return{g:f,pos,found:[]}}}}
 function msg(de,ua,cls){$('msg').innerHTML=`<span>${de}</span><span class="ua" lang="uk">${ua}</span>`}
-function start(){S=build();S.pend=null;S.cur=0;$('grid').className='';$('grid').innerHTML=S.g.map(l=>`<span>${l}</span>`).join('')+'<svg aria-hidden="true"></svg>';
+function start(){clearTimeout(lureT);S=build();S.pend=null;S.cur=0;$('grid').className='drop';clearTimeout(dropT);dropT=setTimeout(()=>$('grid').classList.remove('drop'),1500);$('grid').innerHTML=S.g.map((l,i)=>`<span style="--i:${(i/N|0)+i%N}">${l}</span>`).join('')+'<svg aria-hidden="true"></svg>';
   $('tip').hidden=false;$('show').hidden=true;$('play').hidden=false;$('res').hidden=true;slots();
   msg('Sie verraten dir dein 2027. Wisch vom ersten bis zum letzten Buchstaben.','Вони розкажуть про твій 2027. Проведи пальцем від першої до останньої літери.');size();scrollTo(0,0)}
-function slots(){$('slots').innerHTML=[0,1,2].map(i=>{const p=S.found[i];return p?`<li class="full" style="--f:${COL[i]}"><b class="${p.o.a}">${art(p.o)} ${p.o.w}</b><span class="ua" lang="uk">${p.o.u}</span></li>`:`<li>Wort ${i+1}</li>`}).join('')}
+function slots(neu){$('slots').innerHTML=[0,1,2].map(i=>{const p=S.found[i];return p?`<li class="full${i===neu?' new':''}" style="--f:${COL[i]}"><b class="${p.o.a}">${art(p.o)} ${p.o.w}</b><span class="ua" lang="uk">${p.o.u}</span></li>`:`<li>Wort ${i+1}</li>`}).join('')}
 function size(){if($('play').hidden||!innerWidth||!innerHeight)return;const g=$('grid'),w=innerWidth,h=innerHeight,land=w>=700&&w>h;let c;
   g.style.setProperty('--c','10px');
   if(land){const top=$('play').getBoundingClientRect().top+scrollY,sp=Math.min(h*.24,240)*(h<500?.35:.62)+44;c=Math.min((h-top-sp)/N,w*.52/N)}
   else{const fixed=$('play').offsetTop+[...$('play').children].reduce((s,e)=>s+(e===g?0:e.offsetHeight),0)+44+36;c=Math.min((w-16)/N,(h-fixed)/N)}
-  c=Math.max(28,Math.min(c,84));if(!land)c=Math.min(c,(w-10)/N);g.style.setProperty('--c',c+'px');S.c=c;loops();const b=g.getBoundingClientRect().bottom+scrollY;if(Math.abs(b-(S.gb||gbLast))>6)skyKey='';S.gb=gbLast=b;paintSky()}
+  c=Math.max(28,Math.min(c,84));if(!land)c=Math.min(c,(w-10)/N);g.style.setProperty('--c',c+'px');S.c=c;loops();const b=g.getBoundingClientRect().bottom+scrollY;if(Math.abs(b-(S.gb||gbLast))>6)skyKey='';S.gb=gbLast=b;paintSky();stars()}
 function loopPath(p,seed){const R=rng(seed),c=S.c,x0=p.c*c+c*.08,y0=p.r*c+c*.08,len=p.o.G.length,w=(p.v?1:len)*c-c*.16,h=(p.v?len:1)*c-c*.16,r=c*.4,q=[],j=()=>(R()-.5)*c*.07;
   const arc=(cx,cy,a)=>{for(let i=0;i<=3;i++){const t=a+i*Math.PI/6;q.push([cx+Math.cos(t)*r+j(),cy+Math.sin(t)*r+j()])}};
   arc(x0+w-r,y0+r,-Math.PI/2);arc(x0+w-r,y0+h-r,0);arc(x0+r,y0+h-r,Math.PI/2);arc(x0+r,y0+r,Math.PI);q.push([q[0][0]+c*.12,q[0][1]-c*.05]);
   let d=`M${q[0]}`;for(let i=1;i<q.length;i++){const a=q[i-1],b=q[i];d+=`Q${a} ${[(a[0]+b[0])/2,(a[1]+b[1])/2]}`}return d+`L${q.at(-1)}`}
-function loops(sel){const s=$('grid').querySelector('svg');let h=S.found.map((p,i)=>`<path d="${loopPath(p,i+3)}" fill="${COL[i]}30" stroke="${COL[i]}" stroke-width="${Math.max(2.4,S.c*.075)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${loopPath(p,i+40)}" fill="none" stroke="${COL[i]}" stroke-width="1" opacity=".7"/>`).join('');
+function loops(sel,neu){const s=$('grid').querySelector('svg');let h=S.found.map((p,i)=>`<path d="${loopPath(p,i+3)}"${i===neu?' class="pen" pathLength="1"':''} fill="${COL[i]}30" stroke="${COL[i]}" stroke-width="${Math.max(2.4,S.c*.075)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${loopPath(p,i+40)}" fill="none" stroke="${COL[i]}" stroke-width="1" opacity=".7"/>`).join('');
   if(sel){const c=S.c,[a,b]=sel,x=q=>(q%N+.5)*c,y=q=>((q/N|0)+.5)*c;h+=`<path d="M${x(a)} ${y(a)}L${x(b)+.01} ${y(b)}" stroke="#ffe9c855" stroke-width="${c*.8}" stroke-linecap="round"/>`}s.innerHTML=h}
 function snap(a,q){const dr=(q/N|0)-(a/N|0),dc=q%N-a%N;return Math.abs(dr)>Math.abs(dc)?(q/N|0)*N+a%N:(a/N|0)*N+q%N}
 function judge(a,b){if(S.found.length>2)return;if(a>b)[a,b]=[b,a];const v=b-a>=N,len=(v?(b-a)/N:b-a)+1;
   const p=S.pos.find(p=>!S.found.includes(p)&&!!p.v===v&&(v?p.c===a%N:p.r===(a/N|0))&&(()=>{const s=v?a/N|0:a%N,ps=v?p.r:p.c,L=p.o.G.length;return Math.abs(s-ps)<2&&Math.abs(s+len-ps-L)<2&&len>=L-1})());
   if(!p){if(S.found.some(p=>p.idx.includes(a)&&p.idx.includes(b)))return;
     msg('Das ist keins der versteckten Wörter. Schau in Ruhe weiter.','Цього слова тут немає. Спокійно шукай далі.');return}
-  const i=S.found.push(p)-1;p.idx.forEach(q=>$('grid').children[q].classList.add('hit'));slots();loops();
+  const i=S.found.push(p)-1;p.idx.forEach(q=>$('grid').children[q].classList.add('hit'));slots(i);loops(null,i);
   const r=$('grid').getBoundingClientRect(),m=p.idx[p.idx.length>>1];boom(r.left+(m%N+.5)*S.c,r.top+((m/N|0)+.5)*S.c,COL[i],i);
   if(i<2)msg(i?'Und noch eins!':'Schön. Was siehst du als Nächstes?',i?'І ще одне!':'Гарно. Що бачиш далі?');
-  else{$('grid').classList.add('done');msg('Das sind deine drei Wörter.','Це твої три слова.');$('tip').hidden=true;$('show').hidden=false;setTimeout(()=>{if($('show').getBoundingClientRect().bottom>innerHeight)$('show').scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})},300)}}
-function boom(x,y,col,seed){if(calm)return;const c=$('fx'),d=Math.min(devicePixelRatio||1,2),k=c.getContext('2d');c.width=innerWidth*d;c.height=innerHeight*d;const t0=performance.now(),r=Math.min(innerWidth,innerHeight)*.27;
-  (function f(n){const t=Math.min(1,(n-t0)/1300);k.setTransform(d,0,0,d,0,0);k.clearRect(0,0,innerWidth,innerHeight);if(t<1){burst(k,x,y,r,col,seed+7,Math.max(.01,t),t<.5?1:2-2*t);requestAnimationFrame(f)}})(t0)}
+  else{$('grid').classList.add('done');msg('Das sind deine drei Wörter.','Це твої три слова.');$('tip').hidden=true;$('show').hidden=false;lure(0);setTimeout(()=>{if($('show').getBoundingClientRect().bottom>innerHeight)$('show').scrollIntoView({block:'end',behavior:calm?'auto':'smooth'})},300)}}
+let sky=[],skyRun=0;
+function boom(x,y,col,seed,r=Math.min(innerWidth,innerHeight)*.27,wait=0){if(calm)return;sky.push({x,y,col,seed,r,t0:performance.now()+wait});if(skyRun)return;skyRun=1;
+  const c=$('fx'),k=c.getContext('2d'),d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;k.scale(d,d);
+  (function f(n){k.clearRect(0,0,innerWidth,innerHeight);sky=sky.filter(b=>n-b.t0<1300);for(const b of sky){const t=(n-b.t0)/1300;if(t>0)burst(k,b.x,b.y,b.r,b.col,b.seed+7,Math.max(.01,t),t<.5?1:2-2*t)}if(sky.length)requestAnimationFrame(f);else skyRun=0})(performance.now())}
+
+/* Was der Knopf sagt */
+const LURE=[['Entdecke mich, mein Schatz.','Відкрий мене, мій скарбе.'],['Ich hab schon auf dich gewartet.','Я вже на тебе чекав.'],['Na los, trau dich.','Ну ж бо, наважся.']];
+let lureT;function lure(i){clearTimeout(lureT);const w=t=>t.split(' ').map((x,k)=>`<span class="w" style="--k:${k}">${x} </span>`).join('');
+  $('lure').innerHTML=`${w(LURE[i][0])}<span class="ua" lang="uk">${w(LURE[i][1])}</span>`;if(!calm)lureT=setTimeout(()=>lure((i+1)%LURE.length),4200)}
 
 /* Wischen, zwei Tipps oder Tastatur */
 {const g=$('grid');let a=null,b=null,moved=0,id;
@@ -317,7 +362,8 @@ function result(){card=drawCard();$('card').src=card.toDataURL('image/png');cons
   $('uaText').innerHTML=`<p><b>2027 принесе тобі ${list(o.map(o=>o.uk),1)}.</b></p>`+o.map(o=>`<p>${o.pu}</p>`).join('');
   say(`2027 bringt dir ${list(o.map(o=>o.k))}.`)}
 const say=t=>$('say').textContent=t;
-$('show').onclick=()=>{result();$('play').hidden=true;$('res').hidden=false;$('save').textContent=self!==top?'Bild speichern':navigator.canShare?'Bild teilen':'Bild speichern';q={i:0,o:mix(S.found.map(p=>p.o))};ask();scrollTo(0,0)};
+$('show').onclick=()=>{clearTimeout(lureT);result();$('play').hidden=true;$('res').hidden=false;$('save').textContent=self!==top?'Bild speichern':navigator.canShare?'Bild teilen':'Bild speichern';q={i:0,o:mix(S.found.map(p=>p.o))};ask();scrollTo(0,0);
+  const k=$('card');k.classList.remove('in');void k.offsetWidth;const R=k.getBoundingClientRect(),z=R.width/1080;k.classList.add('in');[[262,205],[880,175],[570,92]].forEach((p,i)=>boom(R.left+p[0]*z,R.top+p[1]*z,COL[i],i,R.width*.24,350+i*330))};
 $('again').onclick=start;
 $('copy').onclick=async()=>{const t=`Meine drei Wörter für 2027: ${list(S.found.map(p=>p.o.w))}. Und deine?`;try{await navigator.clipboard.writeText(t);say('Kopiert. Schick ihn jemandem, der auch Deutsch lernt.')}catch{say(t)}};
 $('save').onclick=()=>{if(self!==top)return say('Halte das Bild gedrückt (am Computer: Rechtsklick), dann kannst du es speichern.');
